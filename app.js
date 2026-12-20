@@ -350,9 +350,25 @@
     if (essay.author) kickerParts.push(essay.author);
     if (essay.essay_num) kickerParts.push(`第 ${essay.essay_num} 篇`);
 
+    const aiList = Array.isArray(essay.ai_trans) ? essay.ai_trans : [];
     let bodyHtml = `<div class="poem-body essay-body${state.showPinyin ? " with-pinyin" : ""}" id="essayBody">`;
-    for (const para of essay.paragraphs) {
-      bodyHtml += `<p class="essay-para">${renderAnnotatedText(para)}</p>`;
+    for (let i = 0; i < essay.paragraphs.length; i++) {
+      const para = essay.paragraphs[i];
+      const transText = aiList[i] || "";
+      let transHtml = "";
+      if (transText) {
+        const transParas = transText
+          .split("\n")
+          .filter(Boolean)
+          .map((p) => `<p>${esc(p)}</p>`)
+          .join("");
+        transHtml = `
+          <div class="stanza-ai">
+            <button type="button" class="stanza-ai-btn" aria-expanded="false">AI譯文 <span class="stanza-ai-caret">▸</span></button>
+            <div class="stanza-trans">${transParas}</div>
+          </div>`;
+      }
+      bodyHtml += `<div class="essay-para-block"><p class="essay-para" data-idx="${i}">${renderAnnotatedText(para)}</p>${transHtml}</div>`;
     }
     bodyHtml += `</div>`;
 
@@ -384,6 +400,14 @@
         </nav>
       </article>
     `;
+
+    els.mainContent.querySelectorAll(".stanza-ai").forEach((box) => {
+      const btn = box.querySelector(".stanza-ai-btn");
+      btn.addEventListener("click", () => {
+        const isOpen = box.classList.toggle("open");
+        btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      });
+    });
 
     if (prev) {
       document.getElementById("prevBtn").addEventListener("click", () => selectEssay(prev.id));
@@ -452,7 +476,19 @@
     els.togglePinyinBtn.addEventListener("click", () => {
       state.showPinyin = !state.showPinyin;
       els.togglePinyinBtn.classList.toggle("active", state.showPinyin);
-      if (state.currentId) renderEssay(state.byId.get(state.currentId));
+      if (state.currentId) {
+        const essay = state.byId.get(state.currentId);
+        const bodyEl = document.getElementById("essayBody");
+        if (essay && bodyEl) {
+          bodyEl.classList.toggle("with-pinyin", state.showPinyin);
+          bodyEl.querySelectorAll(".essay-para").forEach((pEl) => {
+            const idx = Number(pEl.dataset.idx);
+            if (!Number.isNaN(idx) && essay.paragraphs[idx] !== undefined) {
+              pEl.innerHTML = renderAnnotatedText(essay.paragraphs[idx]);
+            }
+          });
+        }
+      }
     });
 
     els.fontDownBtn.addEventListener("click", () => {

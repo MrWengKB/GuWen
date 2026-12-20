@@ -14,7 +14,13 @@
 - 以 2013 年《通用規範漢字表》一級字表（3,500 字）為界，經繁簡正規化比對後，正文非一級字計 1,439 字種（4,449 字次，僅佔全文 3.68%）。
 - 自 Unicode 官方 `Unihan_Readings.txt`（`kMandarin` → `kXHC1983` → `kHanyuPinyin`）生成 `data/pinyin.json`，前端以 `<ruby>` 搭配 `ruby-position: under; -webkit-ruby-position: after;` 標注於字下，並提供頂部「注音」開關。
 
-## 三、前端架構與部署
+## 三、逐段 AI 譯文對齊
+
+- 收錄卷一至卷十二共 **222 篇**古文之繁體現代漢語譯文（按卷次與正規化篇名精確對齊，修正原檔卷八四篇順序差異），存於 `data/guwen.json` 各篇 `ai_trans` 陣列。
+- 針對原書正文段落與譯文分段不盡一致之處（共 89 篇多段古文，並特別將〈潮州韓文公廟碑〉、〈三槐堂銘〉之韻文／銘辭視為整體），以句界動態規劃（依關鍵字重疊率與篇幅比例評分）完成逐段對齊；篇末吳氏評語與原書序例不附譯文。
+- 前端於每個正文段落下方配置獨立「AI譯文 ▸」摺疊按鈕，各段開關彼此獨立，切換篇目時全數重置為預設關閉。
+
+## 四、前端架構與部署
 
 - 沿用 `ShiJing` 的零依賴純靜態前端架構（`index.html` + `style.css` + `app.js` + `js/fold.js`），支援繁簡通檢、固定竹簡背景、響應式側邊欄與獨立 URL Hash 路由（`#a001`～`#a225`）。
 - 同步部署至 AWS Lightsail（`/var/www/mrwengkb/guwen/`，Caddy 自動簽發 `guwen.mrwengkb.com` HTTPS 憑證）並推送備份至 GitHub `MrWengKB/GuWen`。
