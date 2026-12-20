@@ -237,7 +237,7 @@
 
     els.mainContent.innerHTML = `
       <section class="hero">
-        <h2 class="hero-title-text">古文觀止</h2>
+        <h2 class="hero-title"><img src="img/title.png" alt="古文觀止" class="hero-title-img hero-title-wide"></h2>
         <div class="hero-search-wrap">
           <div class="hero-search-box">
             <input type="search" id="homeSearchInput" placeholder="檢索篇名、作者或內文（支援繁簡通檢，多詞以空格分隔）……" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="檢索古文觀止全文">

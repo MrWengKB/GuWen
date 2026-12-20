@@ -519,6 +519,10 @@ a:hover {
   user-select: none;
 }
 
+.hero-title-img.hero-title-wide {
+  width: min(440px, 84vw);
+}
+
 .hero-search-wrap {
   max-width: 520px;
   margin: 0 auto;
