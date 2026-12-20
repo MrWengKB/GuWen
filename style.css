@@ -746,6 +746,118 @@ mark {
   text-align: justify;
 }
 
+/* 首頁分卷摺疊目錄 */
+.vol-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.vol-card {
+  background: var(--paper-card);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+
+.vol-card.open {
+  border-color: rgba(158, 42, 43, 0.45);
+}
+
+.vol-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.72rem 1rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--serif);
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-align: left;
+  transition: background-color 0.15s;
+}
+
+.vol-toggle:hover {
+  background: rgba(158, 42, 43, 0.05);
+}
+
+.vol-toggle-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.vol-caret {
+  font-size: 0.78rem;
+  color: var(--accent);
+  transition: transform 0.16s ease;
+  display: inline-block;
+}
+
+.vol-card.open .vol-caret {
+  transform: rotate(90deg);
+}
+
+.vol-count {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--subtle);
+}
+
+.vol-essay-grid {
+  display: none;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 0.4rem 0.6rem;
+  padding: 0.25rem 0.9rem 0.9rem;
+  border-top: 1px dashed var(--rule);
+}
+
+.vol-card.open .vol-essay-grid {
+  display: grid;
+}
+
+.vol-essay-btn {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.36rem 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--serif);
+  font-size: 0.92rem;
+  color: var(--ink);
+  transition: background-color 0.12s, border-color 0.12s, color 0.12s;
+}
+
+.vol-essay-btn:hover {
+  background: var(--accent-soft);
+  border-color: rgba(158, 42, 43, 0.25);
+  color: var(--accent);
+}
+
+.vol-essay-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vol-essay-author {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  color: var(--subtle);
+  flex-shrink: 0;
+}
+
 .poem-body.with-pinyin {
   line-height: 2.55;
 }

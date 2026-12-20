@@ -222,15 +222,22 @@
     state.currentId = null;
     els.breadcrumb.innerHTML = `古文觀止<span class="sep">›</span>總目`;
 
-    let overviewHtml = `<section class="overview-section"><h2>全書十二卷</h2><div class="overview-grid">`;
+    let overviewHtml = `<section class="overview-section"><h2>全書目錄</h2><div class="vol-accordion">`;
     for (const v of state.volumes) {
-      const firstId = v.items[0].id;
-      const title = v.vol === "序" ? "序・例言" : `${v.vol} · ${v.dynasty}`;
+      const title = v.vol === "序" ? "序・例言" : `${v.vol}　${v.dynasty}`;
+      let essayBtns = "";
+      for (const e of v.items) {
+        const authorTag = e.author ? `<span class="vol-essay-author">${esc(e.author)}</span>` : "";
+        essayBtns += `<button type="button" class="vol-essay-btn" data-id="${esc(e.id)}" data-vol="${esc(v.vol)}"><span class="vol-essay-title">${esc(e.title)}</span>${authorTag}</button>`;
+      }
       overviewHtml += `
-        <button type="button" class="overview-card" data-jump="${esc(firstId)}" data-vol="${esc(v.vol)}">
-          <div class="overview-card-name">${esc(title)}</div>
-          <div class="overview-card-meta">${v.items.length} 篇 · 首篇《${esc(v.items[0].title)}》</div>
-        </button>
+        <div class="vol-card">
+          <button type="button" class="vol-toggle" aria-expanded="false">
+            <span class="vol-toggle-left"><span class="vol-caret">▸</span><span class="vol-name">${esc(title)}</span></span>
+            <span class="vol-count">${v.items.length} 篇</span>
+          </button>
+          <div class="vol-essay-grid">${essayBtns}</div>
+        </div>
       `;
     }
     overviewHtml += `</div></section>`;
@@ -298,10 +305,18 @@
       homeInput.focus();
     });
 
-    els.mainContent.querySelectorAll(".overview-card").forEach((card) => {
-      card.addEventListener("click", () => {
-        state.expandedVols.add(card.dataset.vol);
-        selectEssay(card.dataset.jump);
+    els.mainContent.querySelectorAll(".vol-card").forEach((card) => {
+      const btn = card.querySelector(".vol-toggle");
+      btn.addEventListener("click", () => {
+        const isOpen = card.classList.toggle("open");
+        btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      });
+    });
+
+    els.mainContent.querySelectorAll(".vol-essay-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.expandedVols.add(btn.dataset.vol);
+        selectEssay(btn.dataset.id);
       });
     });
 
