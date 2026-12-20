@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>古文觀止 — 全文典藏</title>
+  <meta name="description" content="《古文觀止》繁體中文全文，依卷一至卷十二編排，收錄二百二十二篇及原序例言，以中文維基文庫本為底本，附非一級字字下拼音注音與繁簡通檢。">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="古文觀止目錄">
+      <div class="sidebar-header">
+        <div class="brand" id="brandHome" title="返回總目">
+          <img src="favicon.svg" alt="古" class="seal-img" width="34" height="34">
+          <div class="brand-text">
+            <h1>古文觀止</h1>
+            <p>維基文庫本 · 二百二十二篇</p>
+          </div>
+        </div>
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="搜尋篇名、作者或內文……" autocomplete="off">
+          <button type="button" class="search-clear" id="searchClear" aria-label="清除搜尋">×</button>
+        </div>
+        <div class="toc-actions">
+          <button type="button" id="expandAllBtn">全部展開</button>
+          <button type="button" id="collapseAllBtn">全部收合</button>
+        </div>
+      </div>
+      <nav class="toc-scroll" id="tocContainer"></nav>
+    </aside>
+
+    <div class="backdrop" id="backdrop"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-btn" id="menuBtn" aria-label="開啟目錄">☰ 目錄</button>
+          <div class="breadcrumb" id="breadcrumb">古文觀止 · 總目</div>
+        </div>
+        <div class="topbar-controls">
+          <button type="button" class="ctrl-btn active" id="togglePinyinBtn" title="顯示或隱藏非一級字拼音注音">注音</button>
+          <button type="button" class="ctrl-btn" id="fontDownBtn" title="縮小字體">A-</button>
+          <button type="button" class="ctrl-btn" id="fontUpBtn" title="放大字體">A+</button>
+        </div>
+      </header>
+
+      <main class="content-wrap" id="mainContent">
+        <p style="text-align:center;color:var(--muted);padding:3rem 0;">載入《古文觀止》全文中……</p>
+      </main>
+
+      <footer class="site-footer">
+        <a href="fanli.html">凡例</a>
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/fold.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
